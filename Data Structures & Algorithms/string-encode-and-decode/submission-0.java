@@ -1,46 +1,36 @@
 class Solution {
 
     public String encode(List<String> strs) {
-        if(strs.isEmpty()){
-            return "";
-        }
-        StringBuilder res = new StringBuilder();
-        List<Integer> sizes = new ArrayList<>();
-        for(String str : strs){
-            sizes.add(str.length());
-        }
-        for(int size : sizes){
-            res.append(size).append(",");
-        }
-        res.append('#');
-        for(String str : strs){
-            res.append(str);
-        }
-        return res.toString();
+        StringBuilder sb = new StringBuilder();
 
+        for (String str : strs){
+            sb.append(str.length()).append('#').append(str);
+        }
+        return sb.toString();
     }
 
     public List<String> decode(String str) {
-        if(str.length() == 0){
-            return new ArrayList<>();
-        }
-        List<String> res = new ArrayList<>();
-        List<Integer> sizes = new ArrayList<>();
+        List<String> ans = new ArrayList<>();
         int i = 0;
-        while(str.charAt(i) != '#'){
-            StringBuilder cur = new StringBuilder();
-            while(str.charAt(i) != ','){
-                cur.append(str.charAt(i));
-                i++;
+        while (i < str.length()){
+            int j = i;
+            while (str.charAt(j) != '#'){
+                j++;
             }
-            sizes.add(Integer.parseInt(cur.toString()));
-            i++;
+        
+            String length = str.substring(i, j);
+            int len = Integer.parseInt(length);
+            int start = j+1;
+            int end =  start + len;
+            String newStr = str.substring(start, end);
+            ans.add(newStr);
+            i = end;
+
+
+
         }
-        i++;
-        for(int sz :sizes){
-            res.add(str.substring(i, i+sz));
-            i+= sz;
-        }
-        return res;
-       }
+        return ans;
+
+
+    }
 }
