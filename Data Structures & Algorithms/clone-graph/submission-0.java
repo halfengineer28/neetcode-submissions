@@ -20,11 +20,13 @@ class Node {
 
 class Solution {
     public Node cloneGraph(Node node) {
-        Map<Node, Node> map = new HashMap<>();
-        return dfs(node, map);
+
+        Map<Node, Node> oldTonew = new HashMap<>();
+
+        return dfs(node, oldTonew);
         
     }
-    public Node dfs(Node node, Map<Node, Node> map){
+    public Node dfs (Node node, Map<Node, Node> map){
         if (node == null){
             return null;
         }
