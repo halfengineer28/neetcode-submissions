@@ -1,9 +1,13 @@
 class Solution {
     public boolean validTree(int n, int[][] edges) {
-        if (edges.length > n - 1){
+        if(edges.length != n-1 ){
             return false;
         }
+
         List<List<Integer>> adj = new ArrayList<>();
+        Queue<Integer> que = new LinkedList<>();
+        int count = 0;
+
 
         for (int i = 0; i < n; i++){
             adj.add(new ArrayList<>());
@@ -13,27 +17,27 @@ class Solution {
             adj.get(edge[0]).add(edge[1]);
             adj.get(edge[1]).add(edge[0]);
         }
-        Set<Integer> set = new HashSet<>();
-        Queue<int[]> queue = new LinkedList<>();
-        set.add(0);
-        queue.add(new int []{0, -1});
 
-        while (!queue.isEmpty()){
-            int [] poll = queue.poll();
-            int node = poll[0];
-            int parent = poll[1];
+        que.add(0);
+        int [] vis = new int [n];
+        vis[0] = 1;
+        count++;
+        while (!que.isEmpty()){
+            int out = que.poll();
 
-            for (int neigh : adj.get(node)){
-                if (neigh == parent){
-                    continue;
+            for (int ad : adj.get(out)){
+                if (vis[ad] != 1){
+                    que.add(ad);
+                    vis[ad] = 1;
+                    count++;
                 }
-                if (set.contains(neigh)){
-                    return false;
-                }
-                set.add(neigh);
-                queue.add(new int []{neigh, node});
+
             }
         }
-        return set.size() == n;
+        
+        return count == n;
+
+
+
     }
 }
